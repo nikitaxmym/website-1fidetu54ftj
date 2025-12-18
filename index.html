@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - test ai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0077b6;
+            --secondary: #f2f2f2;
+            --accent: #e6b800;
+            --bg: #ffffff;
+            --text: #333333;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; font-weight: 800; }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            padding: 0 5%;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--primary); }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        /* Common button styles */
+        .btn {
+            display: inline-block;
+            padding: 1.1rem 3rem;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        /* Common section styles */
+        section {
+            padding: 100px 5%;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Card styles */
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar { padding: 0 4%; }
+            .nav-links { display: none; }
+            section { padding: 60px 5%; }
+            .grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .btn { padding: 1rem 2rem; width: 100%; text-align: center; }
+            .card { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">test ai</div>
+        <div class="nav-links"><a href="index.html" class="nav-link active">Home</a></div>
+    </nav>
+
+    <section class="hero">
+  <div class="hero-bg">
+    <div class="blur-circle blur-circle-1"></div>
+    <div class="blur-circle blur-circle-2"></div>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">test ai</h1>
+    <p class="hero-tagline">Elevate Your Entrepreneurial Journey</p>
+    <a href="#" class="hero-cta">Get Started</a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .blur-circle {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background-color: rgba(255, 255, 255, 0.2);
+    filter: blur(100px);
+    border-radius: 50%;
+  }
+
+  .blur-circle-1 {
+    top: -200px;
+    left: -200px;
+  }
+
+  .blur-circle-2 {
+    bottom: -200px;
+    right: -200px;
+  }
+
+  .hero-content {
+    text-align: center;
+    color: var(--bg);
+    z-index: 1;
+  }
+
+  .hero-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 6rem);
+    margin-bottom: 1rem;
+  }
+
+  .hero-tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    margin-bottom: 2rem;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--bg);
+    padding: 1.2rem 3rem;
+    border-radius: 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    text-decoration: none;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
+</style>
+
+    <section style="padding: 100px 5%; background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5));">
+  <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); grid-gap: 40px;">
+    <div class="feature-card" style="background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5)); border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);">
+      <div style="font-size: 48px; margin-bottom: 20px;">💻</div>
+      <h3 style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 24px; color: var(--primary); margin-bottom: 16px;">Seamless Design</h3>
+      <p style="font-family: 'Inter', sans-serif; font-size: 16px; color: var(--text); line-height: 1.6;">Unlock the power of our intuitive design tools to create stunning, responsive websites that captivate your audience.</p>
+    </div>
+    <div class="feature-card" style="background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5)); border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);">
+      <div style="font-size: 48px; margin-bottom: 20px;">🚀</div>
+      <h3 style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 24px; color: var(--primary); margin-bottom: 16px;">Blazing-Fast Speed</h3>
+      <p style="font-family: 'Inter', sans-serif; font-size: 16px; color: var(--text); line-height: 1.6;">Experience lightning-fast page loads and seamless user experiences with our optimized web development solutions.</p>
+    </div>
+    <div class="feature-card" style="background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5)); border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);">
+      <div style="font-size: 48px; margin-bottom: 20px;">🔒</div>
+      <h3 style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 24px; color: var(--primary); margin-bottom: 16px;">Secure Platform</h3>
+      <p style="font-family: 'Inter', sans-serif; font-size: 16px; color: var(--text); line-height: 1.6;">Rest assured that your website is protected with our robust security measures, keeping your data and your customers' information safe.</p>
+    </div>
+    <div class="feature-card" style="background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5)); border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);">
+      <div style="font-size: 48px; margin-bottom: 20px;">📊</div>
+      <h3 style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 24px; color: var(--primary); margin-bottom: 16px;">Advanced Analytics</h3>
+      <p style="font-family: 'Inter', sans-serif; font-size: 16px; color: var(--text); line-height: 1.6;">Gain valuable insights into your website's performance with our comprehensive analytics tools, empowering you to make data-driven decisions.</p>
+    </div>
+  </div>
+</section>
+
+    <section class="about-preview">
+  <div class="about-preview__container">
+    <div class="about-preview__text">
+      <h2 class="about-preview__title">Elevate Your Entrepreneurial Journey</h2>
+      <p class="about-preview__description">Discover how "test ai" can transform your business with our cutting-edge AI solutions. Unlock new possibilities and take your entrepreneurial dreams to new heights.</p>
+      <a href="#" class="about-preview__button">Learn More</a>
+    </div>
+    <div class="about-preview__image">
+      <div class="about-preview__shape"></div>
+    </div>
+  </div>
+</section>
+
+    <section class="testimonials">
+  <div class="container">
+    <h2 class="section-title">What Our Customers Say</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="quote-icon">
+          <i class="fas fa-quote-left"></i>
+        </div>
+        <p class="testimonial-text">"Elevate Your Entrepreneurial Journey has been a game-changer for my business. The insights and strategies I've learned have propelled my growth in ways I never thought possible."</p>
+        <div class="testimonial-author">
+          <img src="customer-avatar.jpg" alt="Customer Avatar" class="author-avatar">
+          <div class="author-info">
+            <h3 class="author-name">BUSINESS</h3>
+            <p class="author-role">entrepreneur</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-icon">
+          <i class="fas fa-quote-left"></i>
+        </div>
+        <p class="testimonial-text">"I've been using Elevate Your Entrepreneurial Journey for months, and it has completely transformed my approach to running my business. The actionable tips and strategies have been invaluable."</p>
+        <div class="testimonial-author">
+          <img src="customer-avatar-2.jpg" alt="Customer Avatar" class="author-avatar">
+          <div class="author-info">
+            <h3 class="author-name">BUSINESS</h3>
+            <p class="author-role">entrepreneur</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-icon">
+          <i class="fas fa-quote-left"></i>
+        </div>
+        <p class="testimonial-text">"Elevate Your Entrepreneurial Journey has truly elevated my business to new heights. The tools and resources provided have been instrumental in my success."</p>
+        <div class="testimonial-author">
+          <img src="customer-avatar-3.jpg" alt="Customer Avatar" class="author-avatar">
+          <div class="author-info">
+            <h3 class="author-name">BUSINESS</h3>
+            <p class="author-role">entrepreneur</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section style="background-image: linear-gradient(to right, var(--primary), var(--accent)); padding: 80px 0;">
+  <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; text-align: center; color: var(--secondary);">
+    <div>
+      <h2 style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 48px; margin-bottom: 8px;">500+</h2>
+      <p style="font-family: 'Inter', sans-serif; font-size: 18px;">Clients Served</p>
+    </div>
+    <div>
+      <h2 style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 48px; margin-bottom: 8px;">10+</h2>
+      <p style="font-family: 'Inter', sans-serif; font-size: 18px;">Years of Experience</p>
+    </div>
+    <div>
+      <h2 style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 48px; margin-bottom: 8px;">99%</h2>
+      <p style="font-family: 'Inter', sans-serif; font-size: 18px;">Customer Satisfaction</p>
+    </div>
+  </div>
+</section>
+
+    <section style="background: linear-gradient(to right, var(--primary), var(--accent)); padding: 80px 0; text-align: center;">
+  <div class="container">
+    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 800; color: var(--secondary); font-size: 48px; margin-bottom: 16px;">Elevate Your Entrepreneurial Journey</h2>
+    <p style="font-family: 'Inter', sans-serif; color: var(--secondary); font-size: 18px; margin-bottom: 32px;">Take your business to new heights with our innovative solutions.</p>
+    <a href="#" style="display: inline-block; background-color: var(--secondary); color: var(--primary); font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 18px; padding: 16px 32px; border-radius: 50px; text-decoration: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);">Get Started</a>
+  </div>
+</section>
+
+    <footer style="background-color: #0a0a0a; padding: 80px 0;">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-4">
+        <div class="footer-brand">
+          <h2 style="font-family: 'Poppins', sans-serif; font-weight: 800; color: var(--secondary); margin-bottom: 20px;">test ai</h2>
+          <p style="font-family: 'Inter', sans-serif; color: var(--secondary); font-size: 16px; line-height: 1.6;">Elevate Your Entrepreneurial Journey</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-links">
+          <h4 style="font-family: 'Poppins', sans-serif; font-weight: 800; color: var(--secondary); margin-bottom: 20px;">Quick Links</h4>
+          <ul style="list-style: none; padding: 0;">
+            <li><a href="#" style="font-family: 'Inter', sans-serif; color: var(--secondary); text-decoration: none; display: block; padding: 8px 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);">Home</a></li>
+            <li><a href="#" style="font-family: 'Inter', sans-serif; color: var(--secondary); text-decoration: none; display: block; padding: 8px 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);">About</a></li>
+            <li><a href="#" style="font-family: 'Inter', sans-serif; color: var(--secondary); text-decoration: none; display: block; padding: 8px 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);">Services</a></li>
+            <li><a href="#" style="font-family: 'Inter', sans-serif; color: var(--secondary); text-decoration: none; display: block; padding: 8px 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-contact">
+          <h4 style="font-family: 'Poppins', sans-serif; font-weight: 800; color: var(--secondary); margin-bottom: 20px;">Contact Us</h4>
+          <p style="font-family: 'Inter', sans-serif; color: var(--secondary); font-size: 16px; line-height: 1.6;">
+            123 Main Street<br>
+            Anytown, USA 12345<br>
+            Phone: (123) 456-7890<br>
+            Email: info@testai.com
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="footer-copyright" style="border-top: 1px solid var(--secondary); padding-top: 20px; text-align: center; font-family: 'Inter', sans-serif; color: var(--secondary); font-size: 14px;">
+          &copy; 2023 test ai. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
